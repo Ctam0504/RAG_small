@@ -1,0 +1,170 @@
+[
+  {
+    "id": "q01",
+    "question": "How do you declare path parameters with type annotations in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_136",
+    "retrieved_doc_ids": [
+      "fastapi_136",
+      "fastapi_135",
+      "fastapi_138",
+      "fastapi_135",
+      "fastapi_144"
+    ],
+    "answer": "To declare path parameters with type annotations in FastAPI, you can use the `Path` class from the `fastapi` module. You can specify the type of the path parameter directly in the function signature using the `Path` class. For example:\n\n```python\nfrom fastapi import FastAPI, Path\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int = Path(..., title=\"The ID of the item to get\")):\n    return {\"item_id\": item_id}\n```\n\nIn this example, `item_id` is declared as an `int` type with a title. The `Path` class is used to specify that `item_id` is a path parameter and to provide additional metadata such as the title."
+  },
+  {
+    "id": "q02",
+    "question": "How do you add numeric validation constraints to path parameters in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_135",
+    "retrieved_doc_ids": [
+      "fastapi_135",
+      "fastapi_139",
+      "fastapi_121",
+      "fastapi_109",
+      "fastapi_109"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q03",
+    "question": "How do you define query parameters and string validations in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_138",
+    "retrieved_doc_ids": [
+      "fastapi_138",
+      "fastapi_135",
+      "fastapi_137",
+      "fastapi_139",
+      "fastapi_109"
+    ],
+    "answer": "In FastAPI, you can define query parameters and string validations by declaring the parameters in your path operation function and using the `Query` class from FastAPI to specify the type and validation rules. For example:\n\n```python\nfrom fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.get(\"/items/\")\nasync def read_items(q: str = Query(None, min_length=3, max_length=50)):\n    results = {\"items\": [{\"item_id\": \"Foo\"}, {\"item_id\": \"Bar\"}]}\n    if q:\n        results.update({\"q\": q})\n    return results\n```\n\nIn this example, `q` is a query parameter of type `str` with a minimum length of 3 and a maximum length of 50. If `q` is not provided, it defaults to `None`."
+  },
+  {
+    "id": "q04",
+    "question": "How does Depends work for dependency injection in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_121",
+    "retrieved_doc_ids": [
+      "fastapi_121",
+      "fastapi_121",
+      "fastapi_121",
+      "fastapi_119",
+      "fastapi_121"
+    ],
+    "answer": "In FastAPI, `Depends` is used to declare dependencies for your path operation functions. When a path operation function is called, FastAPI will automatically resolve and inject the required dependencies. This is done by calling the dependency function and passing the results to the path operation function. Dependencies can be shared across multiple path operation functions, and they can be defined using the `Depends` function."
+  },
+  {
+    "id": "q05",
+    "question": "How do you write dependencies with yield for setup and teardown in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_119",
+    "retrieved_doc_ids": [
+      "fastapi_119",
+      "fastapi_004",
+      "fastapi_004",
+      "fastapi_004",
+      "fastapi_119"
+    ],
+    "answer": "To write dependencies with yield for setup and teardown in FastAPI, you use the `yield` keyword instead of `return`. The code before `yield` is executed during the setup, and the code after `yield` is executed during the teardown. Make sure to use `yield` only once per dependency."
+  },
+  {
+    "id": "q06",
+    "question": "How do you override dependencies when testing a FastAPI application?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_032",
+    "retrieved_doc_ids": [
+      "fastapi_032",
+      "fastapi_032",
+      "fastapi_032",
+      "fastapi_118",
+      "fastapi_033"
+    ],
+    "answer": "To override dependencies when testing a FastAPI application, you use the `app.dependency_overrides` attribute. You set the original dependency function as the key and your custom override function as the value in this dictionary. This way, during tests, FastAPI will call your override function instead of the original dependency."
+  },
+  {
+    "id": "q07",
+    "question": "How do you run background tasks after returning a response in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_106",
+    "retrieved_doc_ids": [
+      "fastapi_080",
+      "fastapi_106",
+      "fastapi_106",
+      "fastapi_106",
+      "fastapi_106"
+    ],
+    "answer": "To run background tasks after returning a response in FastAPI, you can declare a parameter in a *path operation function* or dependency function with the type `BackgroundTasks`, and then use it to schedule the execution of background tasks."
+  },
+  {
+    "id": "q08",
+    "question": "How do you declare cookie parameters and header parameters in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_114",
+    "retrieved_doc_ids": [
+      "fastapi_113",
+      "fastapi_114",
+      "fastapi_091",
+      "fastapi_129",
+      "fastapi_130"
+    ],
+    "answer": "To declare cookie parameters and header parameters in FastAPI, you can use the `Cookie` and `Header` functions respectively. These functions allow you to define the parameters in a Pydantic model and then declare the parameter as `Cookie` or `Header`. You can define the default value as well as all the extra validation or annotation parameters."
+  },
+  {
+    "id": "q09",
+    "question": "How do you handle OAuth2 scopes in FastAPI security?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_026",
+    "retrieved_doc_ids": [
+      "fastapi_026",
+      "fastapi_026",
+      "fastapi_095",
+      "fastapi_026",
+      "fastapi_150"
+    ],
+    "answer": "In FastAPI, you can handle OAuth2 scopes by using the `SecurityScopes` class to declare and use scopes in your dependencies. This allows you to specify the permissions required for different parts of your API, and enforce those permissions in your code."
+  },
+  {
+    "id": "q10",
+    "question": "How do you configure Django ORM migrations inside FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_039",
+      "fastapi_107",
+      "fastapi_040",
+      "fastapi_056",
+      "fastapi_017"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q11",
+    "question": "How do you set up Spring Security JWT filters in FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_149",
+      "fastapi_150",
+      "fastapi_147",
+      "fastapi_131",
+      "fastapi_147"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q12",
+    "question": "How do you enable built-in GraphQL Federation v3 federation gateway in FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_068",
+      "fastapi_050",
+      "fastapi_068",
+      "fastapi_149",
+      "fastapi_050"
+    ],
+    "answer": "NOT_FOUND"
+  }
+]

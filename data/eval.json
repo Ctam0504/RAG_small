@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q01",
+    "question": "How do you declare path parameters with type annotations in FastAPI?",
+    "expected_doc_id": "fastapi_136",
+    "unanswerable": false
+  },
+  {
+    "id": "q02",
+    "question": "How do you add numeric validation constraints to path parameters in FastAPI?",
+    "expected_doc_id": "fastapi_135",
+    "unanswerable": false
+  },
+  {
+    "id": "q03",
+    "question": "How do you define query parameters and string validations in FastAPI?",
+    "expected_doc_id": "fastapi_138",
+    "unanswerable": false
+  },
+  {
+    "id": "q04",
+    "question": "How does Depends work for dependency injection in FastAPI?",
+    "expected_doc_id": "fastapi_121",
+    "unanswerable": false
+  },
+  {
+    "id": "q05",
+    "question": "How do you write dependencies with yield for setup and teardown in FastAPI?",
+    "expected_doc_id": "fastapi_119",
+    "unanswerable": false
+  },
+  {
+    "id": "q06",
+    "question": "How do you override dependencies when testing a FastAPI application?",
+    "expected_doc_id": "fastapi_032",
+    "unanswerable": false
+  },
+  {
+    "id": "q07",
+    "question": "How do you run background tasks after returning a response in FastAPI?",
+    "expected_doc_id": "fastapi_106",
+    "unanswerable": false
+  },
+  {
+    "id": "q08",
+    "question": "How do you declare cookie parameters and header parameters in FastAPI?",
+    "expected_doc_id": "fastapi_114",
+    "unanswerable": false
+  },
+  {
+    "id": "q09",
+    "question": "How do you handle OAuth2 scopes in FastAPI security?",
+    "expected_doc_id": "fastapi_026",
+    "unanswerable": false
+  },
+  {
+    "id": "q10",
+    "question": "How do you configure Django ORM migrations inside FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q11",
+    "question": "How do you set up Spring Security JWT filters in FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q12",
+    "question": "How do you enable built-in GraphQL Federation v3 federation gateway in FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  }
+]

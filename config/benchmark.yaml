@@ -1,0 +1,27 @@
+paths:
+  manifest: data/manifest.jsonl
+  embeddings_cache: artifacts/embeddings.npy
+  eval_set: data/eval.json
+  artifacts_dir: artifacts
+
+chunking:
+  chunk_size: 800
+  overlap: 120
+
+ollama:
+  base_url: http://localhost:11434
+  embed_model: nomic-embed-text
+  gen_model: qwen2.5-coder:7b
+  num_ctx: 4096
+  timeout_sec: 180
+  max_retries: 2
+
+reranker:
+  model_name: BAAI/bge-reranker-base
+  candidates_k: 20
+
+retrieval:
+  dense_k: 30
+  bm25_k: 30
+  rrf_k: 60
+  top_k: 5
