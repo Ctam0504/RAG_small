@@ -25,3 +25,5 @@ retrieval:
   bm25_k: 30
   rrf_k: 60
   top_k: 5
+  max_per_doc: 1
+

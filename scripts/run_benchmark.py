@@ -79,6 +79,7 @@ def main() -> None:
             rrf_k=ret_cfg["rrf_k"],
             candidates_k=cfg["reranker"]["candidates_k"],
             top_k=ret_cfg["top_k"],
+            max_per_doc=ret_cfg.get("max_per_doc", 1),
         )
         summary, records = pipeline.run_mode(samples, mode_cfg)
         report[mode] = summary

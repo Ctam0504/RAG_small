@@ -42,7 +42,12 @@ class BM25Retriever:
         ]
 
 
-def rrf_fuse(ranked_lists: list[list[RetrievalHit]], rrf_k: int = 60, top_k: int = 20) -> list[RetrievalHit]:
+def rrf_fuse(
+    ranked_lists: list[list[RetrievalHit]],
+    rrf_k: int = 60,
+    top_k: int = 20,
+    max_per_doc: int | None = None,
+) -> list[RetrievalHit]:
     scores: dict[str, float] = {}
     by_id: dict[str, Chunk] = {}
 
@@ -52,8 +57,17 @@ def rrf_fuse(ranked_lists: list[list[RetrievalHit]], rrf_k: int = 60, top_k: int
             by_id[cid] = hit.chunk
             scores[cid] = scores.get(cid, 0.0) + 1.0 / (rrf_k + rank)
 
-    ordered = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
-    return [
-        RetrievalHit(chunk=by_id[cid], score=score, source="rrf")
-        for cid, score in ordered
-    ]
+    ordered = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    result: list[RetrievalHit] = []
+    doc_counts: dict[str, int] = {}
+
+    for cid, score in ordered:
+        chunk = by_id[cid]
+        if max_per_doc is not None and doc_counts.get(chunk.doc_id, 0) >= max_per_doc:
+            continue
+        doc_counts[chunk.doc_id] = doc_counts.get(chunk.doc_id, 0) + 1
+        result.append(RetrievalHit(chunk=chunk, score=score, source="rrf"))
+        if len(result) >= top_k:
+            break
+
+    return result

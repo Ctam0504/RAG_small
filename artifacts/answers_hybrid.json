@@ -8,10 +8,10 @@
       "fastapi_136",
       "fastapi_135",
       "fastapi_138",
-      "fastapi_135",
-      "fastapi_144"
+      "fastapi_144",
+      "fastapi_112"
     ],
-    "answer": "To declare path parameters with type annotations in FastAPI, you can use the `Path` class from the `fastapi` module. You can specify the type of the path parameter directly in the function signature using the `Path` class. For example:\n\n```python\nfrom fastapi import FastAPI, Path\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int = Path(..., title=\"The ID of the item to get\")):\n    return {\"item_id\": item_id}\n```\n\nIn this example, `item_id` is declared as an `int` type with a title. The `Path` class is used to specify that `item_id` is a path parameter and to provide additional metadata such as the title."
+    "answer": "To declare path parameters with type annotations in FastAPI, you can use the `Path` class from the `fastapi` module. This allows you to specify the type of the path parameter directly in the function signature, providing type hints and enabling FastAPI to perform type validation and data conversion automatically."
   },
   {
     "id": "q02",
@@ -23,7 +23,7 @@
       "fastapi_139",
       "fastapi_121",
       "fastapi_109",
-      "fastapi_109"
+      "fastapi_108"
     ],
     "answer": "NOT_FOUND"
   },
@@ -48,12 +48,12 @@
     "expected_doc_id": "fastapi_121",
     "retrieved_doc_ids": [
       "fastapi_121",
-      "fastapi_121",
-      "fastapi_121",
       "fastapi_119",
-      "fastapi_121"
+      "fastapi_122",
+      "fastapi_026",
+      "fastapi_004"
     ],
-    "answer": "In FastAPI, `Depends` is used to declare dependencies for your path operation functions. When a path operation function is called, FastAPI will automatically resolve and inject the required dependencies. This is done by calling the dependency function and passing the results to the path operation function. Dependencies can be shared across multiple path operation functions, and they can be defined using the `Depends` function."
+    "answer": "In FastAPI, `Depends` is used to declare dependencies for your path operation functions. When a dependency is declared, FastAPI will automatically inject the required value into your path operation function. If the dependency is a callable, FastAPI will call it to get the value. If the dependency is a class, FastAPI will instantiate it. If the dependency is a generator, FastAPI will call the generator and use the value it yields. If the dependency is a context manager, FastAPI will enter the context manager, inject the value the function yields, and run cleanup when the dependency's scope ends."
   },
   {
     "id": "q05",
@@ -63,11 +63,11 @@
     "retrieved_doc_ids": [
       "fastapi_119",
       "fastapi_004",
-      "fastapi_004",
-      "fastapi_004",
-      "fastapi_119"
+      "fastapi_013",
+      "fastapi_121",
+      "fastapi_153"
     ],
-    "answer": "To write dependencies with yield for setup and teardown in FastAPI, you use the `yield` keyword instead of `return`. The code before `yield` is executed during the setup, and the code after `yield` is executed during the teardown. Make sure to use `yield` only once per dependency."
+    "answer": "To write dependencies with yield for setup and teardown in FastAPI, you use the `yield` keyword instead of `return`. The code before `yield` is executed when the dependency is called, and the code after `yield` is executed after the path operation function has finished, before the response is sent back to the client. This allows you to perform setup and teardown operations as needed."
   },
   {
     "id": "q06",
@@ -76,12 +76,12 @@
     "expected_doc_id": "fastapi_032",
     "retrieved_doc_ids": [
       "fastapi_032",
-      "fastapi_032",
-      "fastapi_032",
       "fastapi_118",
-      "fastapi_033"
+      "fastapi_033",
+      "fastapi_121",
+      "fastapi_120"
     ],
-    "answer": "To override dependencies when testing a FastAPI application, you use the `app.dependency_overrides` attribute. You set the original dependency function as the key and your custom override function as the value in this dictionary. This way, during tests, FastAPI will call your override function instead of the original dependency."
+    "answer": "To override dependencies when testing a FastAPI application, you use the `app.dependency_overrides` dictionary. You set the original dependency function as the key and your override function as the value. This allows you to replace the original dependency with a mock or test-specific implementation during the test."
   },
   {
     "id": "q07",
@@ -91,25 +91,39 @@
     "retrieved_doc_ids": [
       "fastapi_080",
       "fastapi_106",
-      "fastapi_106",
-      "fastapi_106",
-      "fastapi_106"
+      "fastapi_004",
+      "fastapi_133",
+      "fastapi_022"
     ],
     "answer": "To run background tasks after returning a response in FastAPI, you can declare a parameter in a *path operation function* or dependency function with the type `BackgroundTasks`, and then use it to schedule the execution of background tasks."
   },
   {
-    "id": "q08",
-    "question": "How do you declare cookie parameters and header parameters in FastAPI?",
+    "id": "q08a",
+    "question": "How do you declare cookie parameters in FastAPI?",
     "unanswerable": false,
     "expected_doc_id": "fastapi_114",
     "retrieved_doc_ids": [
-      "fastapi_113",
       "fastapi_114",
+      "fastapi_113",
       "fastapi_091",
-      "fastapi_129",
-      "fastapi_130"
+      "fastapi_137",
+      "fastapi_021"
     ],
-    "answer": "To declare cookie parameters and header parameters in FastAPI, you can use the `Cookie` and `Header` functions respectively. These functions allow you to define the parameters in a Pydantic model and then declare the parameter as `Cookie` or `Header`. You can define the default value as well as all the extra validation or annotation parameters."
+    "answer": "To declare cookie parameters in FastAPI, you can use the `Cookie` class from the `fastapi` module. You can define the default value as well as all the extra validation or annotation parameters."
+  },
+  {
+    "id": "q08b",
+    "question": "How do you declare header parameters in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_130",
+    "retrieved_doc_ids": [
+      "fastapi_129",
+      "fastapi_130",
+      "fastapi_091",
+      "fastapi_137",
+      "fastapi_008"
+    ],
+    "answer": "To declare header parameters in FastAPI, you can create a Pydantic model to define the parameters and then use the `Header` class to declare the parameters in your path operation function. This allows you to reuse the model in multiple places and declare validations and metadata for all the parameters at once."
   },
   {
     "id": "q09",
@@ -118,12 +132,12 @@
     "expected_doc_id": "fastapi_026",
     "retrieved_doc_ids": [
       "fastapi_026",
-      "fastapi_026",
       "fastapi_095",
-      "fastapi_026",
-      "fastapi_150"
+      "fastapi_150",
+      "fastapi_149",
+      "fastapi_147"
     ],
-    "answer": "In FastAPI, you can handle OAuth2 scopes by using the `SecurityScopes` class to declare and use scopes in your dependencies. This allows you to specify the permissions required for different parts of your API, and enforce those permissions in your code."
+    "answer": "NOT_FOUND"
   },
   {
     "id": "q10",
@@ -149,7 +163,7 @@
       "fastapi_150",
       "fastapi_147",
       "fastapi_131",
-      "fastapi_147"
+      "fastapi_073"
     ],
     "answer": "NOT_FOUND"
   },
@@ -161,9 +175,233 @@
     "retrieved_doc_ids": [
       "fastapi_068",
       "fastapi_050",
-      "fastapi_068",
       "fastapi_149",
-      "fastapi_050"
+      "fastapi_048",
+      "fastapi_014"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q13",
+    "question": "How do you validate query parameters using a Pydantic model in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_137",
+    "retrieved_doc_ids": [
+      "fastapi_137",
+      "fastapi_129",
+      "fastapi_070",
+      "fastapi_113",
+      "fastapi_108"
+    ],
+    "answer": "To validate query parameters using a Pydantic model in FastAPI, you declare the query parameters that you need in a Pydantic model and then declare the parameter as `Query`. This allows you to reuse the model in multiple places and declare validations and metadata for all the parameters at once."
+  },
+  {
+    "id": "q14",
+    "question": "How do you validate cookie parameters using a Pydantic model in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_113",
+    "retrieved_doc_ids": [
+      "fastapi_113",
+      "fastapi_137",
+      "fastapi_129",
+      "fastapi_114",
+      "fastapi_070"
+    ],
+    "answer": "To validate cookie parameters using a Pydantic model in FastAPI, you can declare the cookie parameters in a Pydantic model and then declare the parameter as `Cookie`. FastAPI will automatically validate the model and ensure that all the required fields are present and meet the specified validations."
+  },
+  {
+    "id": "q15",
+    "question": "How do you validate header parameters using a Pydantic model in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_129",
+    "retrieved_doc_ids": [
+      "fastapi_129",
+      "fastapi_113",
+      "fastapi_137",
+      "fastapi_070",
+      "fastapi_009"
+    ],
+    "answer": "To validate header parameters using a Pydantic model in FastAPI, you declare the header parameters that you need in a Pydantic model and then declare the parameter as `Header`. This allows you to reuse the model in multiple places and declare validations and metadata for all the parameters at once."
+  },
+  {
+    "id": "q16",
+    "question": "How do you attach dependencies to an entire FastAPI app or router globally?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_120",
+    "retrieved_doc_ids": [
+      "fastapi_107",
+      "fastapi_118",
+      "fastapi_121",
+      "fastapi_120",
+      "fastapi_013"
+    ],
+    "answer": "To attach dependencies to an entire FastAPI app or router globally, you can use the `dependencies` parameter when creating the `APIRouter` or directly on the FastAPI app. This ensures that the dependencies are applied to all path operations within that router or app."
+  },
+  {
+    "id": "q17",
+    "question": "How do you use a class with __call__ as a dependency in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_117",
+    "retrieved_doc_ids": [
+      "fastapi_004",
+      "fastapi_117",
+      "fastapi_092",
+      "fastapi_119",
+      "fastapi_121"
+    ],
+    "answer": "To use a class with `__call__` as a dependency in FastAPI, you declare the parameters of the instance in the `__init__` method. FastAPI will then use the `__call__` method to check for additional parameters and sub-dependencies, and this is what will be called to pass a value to the parameter in your *path operation function* later."
+  },
+  {
+    "id": "q18",
+    "question": "How do you declare sub-dependencies inside another dependency function?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_122",
+    "retrieved_doc_ids": [
+      "fastapi_122",
+      "fastapi_026",
+      "fastapi_041",
+      "fastapi_119",
+      "fastapi_117"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q19",
+    "question": "How do you set custom response cookies from a path operation in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_021",
+    "retrieved_doc_ids": [
+      "fastapi_093",
+      "fastapi_021",
+      "fastapi_020",
+      "fastapi_094",
+      "fastapi_008"
+    ],
+    "answer": "To set custom response cookies from a path operation in FastAPI, you can declare a parameter of type `Response` in your path operation function. Then, you can set cookies in that temporary response object. After setting the cookies, you can return any object you need, as you normally would (a `dict`, a database model, etc.). FastAPI will use that temporary response to extract the cookies."
+  },
+  {
+    "id": "q20",
+    "question": "How do you return custom response headers in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_023",
+    "retrieved_doc_ids": [
+      "fastapi_023",
+      "fastapi_093",
+      "fastapi_008",
+      "fastapi_094",
+      "fastapi_021"
+    ],
+    "answer": "To return custom response headers in FastAPI, you can declare a parameter in a *path operation function* or dependency to be of type `Response` and then you can set data for the response like headers or cookies."
+  },
+  {
+    "id": "q21",
+    "question": "How do you update a resource partially using Pydantic model_dump and exclude_unset?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_111",
+    "retrieved_doc_ids": [
+      "fastapi_111",
+      "fastapi_153",
+      "fastapi_071",
+      "fastapi_027",
+      "fastapi_045"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q22",
+    "question": "How do you raise HTTPException or WebSocketException in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_083",
+    "retrieved_doc_ids": [
+      "fastapi_083",
+      "fastapi_036",
+      "fastapi_119",
+      "fastapi_128",
+      "fastapi_149"
+    ],
+    "answer": "To raise an `HTTPException` or `WebSocketException` in FastAPI, you can use the exceptions directly from the `fastapi` module. Here's how you can do it:\n\n```python\nfrom fastapi import HTTPException, WebSocketException\n\n# Raising HTTPException\nraise HTTPException(status_code=404, detail=\"Item not found\")\n\n# Raising WebSocketException\nraise WebSocketException(code=1000, reason=\"Closing the connection\")\n```\n\nThese exceptions can be raised from anywhere in your code to abort the request and show the error to the client."
+  },
+  {
+    "id": "q23",
+    "question": "How do you implement HTTP Basic Auth in FastAPI?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_024",
+    "retrieved_doc_ids": [
+      "fastapi_024",
+      "fastapi_149",
+      "fastapi_147",
+      "fastapi_007",
+      "fastapi_073"
+    ],
+    "answer": "To implement HTTP Basic Auth in FastAPI, you can use the `HTTPBasic` class from the `fastapi.security` module. This class provides a way to handle HTTP Basic Auth in your FastAPI application. You can then use this class to protect your routes and ensure that only authenticated users can access them."
+  },
+  {
+    "id": "q24",
+    "question": "How do you configure lifespan startup and shutdown logic with dependencies?",
+    "unanswerable": false,
+    "expected_doc_id": "fastapi_013",
+    "retrieved_doc_ids": [
+      "fastapi_013",
+      "fastapi_119",
+      "fastapi_033",
+      "fastapi_004",
+      "fastapi_058"
+    ],
+    "answer": "To configure lifespan startup and shutdown logic with dependencies in FastAPI, you should use lifespan dependencies. This allows you to create resources at startup and clean them up at shutdown, ensuring that your application can manage resources efficiently throughout its lifecycle."
+  },
+  {
+    "id": "q25",
+    "question": "How do you enable native multi-master Raft consensus replication in FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_045",
+      "fastapi_046",
+      "fastapi_051",
+      "fastapi_121",
+      "fastapi_105"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q26",
+    "question": "How do you run Laravel Artisan queue workers inside a FastAPI APIRouter?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_051",
+      "fastapi_040",
+      "fastapi_079",
+      "fastapi_131",
+      "fastapi_046"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q27",
+    "question": "How do you configure built-in gRPC reflection without third-party libraries in FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_149",
+      "fastapi_084",
+      "fastapi_041",
+      "fastapi_021",
+      "fastapi_017"
+    ],
+    "answer": "NOT_FOUND"
+  },
+  {
+    "id": "q28",
+    "question": "How do you enable automatic WebRTC SFU media routing in FastAPI?",
+    "unanswerable": true,
+    "expected_doc_id": null,
+    "retrieved_doc_ids": [
+      "fastapi_040",
+      "fastapi_127",
+      "fastapi_007",
+      "fastapi_030",
+      "fastapi_048"
     ],
     "answer": "NOT_FOUND"
   }

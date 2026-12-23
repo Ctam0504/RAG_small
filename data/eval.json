@@ -42,9 +42,15 @@
     "unanswerable": false
   },
   {
-    "id": "q08",
-    "question": "How do you declare cookie parameters and header parameters in FastAPI?",
+    "id": "q08a",
+    "question": "How do you declare cookie parameters in FastAPI?",
     "expected_doc_id": "fastapi_114",
+    "unanswerable": false
+  },
+  {
+    "id": "q08b",
+    "question": "How do you declare header parameters in FastAPI?",
+    "expected_doc_id": "fastapi_130",
     "unanswerable": false
   },
   {
@@ -68,6 +74,102 @@
   {
     "id": "q12",
     "question": "How do you enable built-in GraphQL Federation v3 federation gateway in FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q13",
+    "question": "How do you validate query parameters using a Pydantic model in FastAPI?",
+    "expected_doc_id": "fastapi_137",
+    "unanswerable": false
+  },
+  {
+    "id": "q14",
+    "question": "How do you validate cookie parameters using a Pydantic model in FastAPI?",
+    "expected_doc_id": "fastapi_113",
+    "unanswerable": false
+  },
+  {
+    "id": "q15",
+    "question": "How do you validate header parameters using a Pydantic model in FastAPI?",
+    "expected_doc_id": "fastapi_129",
+    "unanswerable": false
+  },
+  {
+    "id": "q16",
+    "question": "How do you attach dependencies to an entire FastAPI app or router globally?",
+    "expected_doc_id": "fastapi_120",
+    "unanswerable": false
+  },
+  {
+    "id": "q17",
+    "question": "How do you use a class with __call__ as a dependency in FastAPI?",
+    "expected_doc_id": "fastapi_117",
+    "unanswerable": false
+  },
+  {
+    "id": "q18",
+    "question": "How do you declare sub-dependencies inside another dependency function?",
+    "expected_doc_id": "fastapi_122",
+    "unanswerable": false
+  },
+  {
+    "id": "q19",
+    "question": "How do you set custom response cookies from a path operation in FastAPI?",
+    "expected_doc_id": "fastapi_021",
+    "unanswerable": false
+  },
+  {
+    "id": "q20",
+    "question": "How do you return custom response headers in FastAPI?",
+    "expected_doc_id": "fastapi_023",
+    "unanswerable": false
+  },
+  {
+    "id": "q21",
+    "question": "How do you update a resource partially using Pydantic model_dump and exclude_unset?",
+    "expected_doc_id": "fastapi_111",
+    "unanswerable": false
+  },
+  {
+    "id": "q22",
+    "question": "How do you raise HTTPException or WebSocketException in FastAPI?",
+    "expected_doc_id": "fastapi_083",
+    "unanswerable": false
+  },
+  {
+    "id": "q23",
+    "question": "How do you implement HTTP Basic Auth in FastAPI?",
+    "expected_doc_id": "fastapi_024",
+    "unanswerable": false
+  },
+  {
+    "id": "q24",
+    "question": "How do you configure lifespan startup and shutdown logic with dependencies?",
+    "expected_doc_id": "fastapi_013",
+    "unanswerable": false
+  },
+  {
+    "id": "q25",
+    "question": "How do you enable native multi-master Raft consensus replication in FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q26",
+    "question": "How do you run Laravel Artisan queue workers inside a FastAPI APIRouter?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q27",
+    "question": "How do you configure built-in gRPC reflection without third-party libraries in FastAPI?",
+    "expected_doc_id": null,
+    "unanswerable": true
+  },
+  {
+    "id": "q28",
+    "question": "How do you enable automatic WebRTC SFU media routing in FastAPI?",
     "expected_doc_id": null,
     "unanswerable": true
   }

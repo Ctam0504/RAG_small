@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from .generator import OllamaClient
 from .metrics import abstention_rate, mean_reciprocal_rank, recall_at_k
-from .rerankers import CrossEncoderReranker, NoopReranker
+from .rerankers import CrossEncoderReranker, NoopReranker, _select_with_doc_cap
 from .retrievers import BM25Retriever, DenseRetriever, rrf_fuse
 from .schemas import EvalSample, RetrievalHit
 
@@ -16,6 +16,7 @@ class ModeConfig:
     rrf_k: int = 60
     candidates_k: int = 20
     top_k: int = 5
+    max_per_doc: int | None = 1
 
 
 class BenchmarkPipeline:
@@ -37,12 +38,27 @@ class BenchmarkPipeline:
 
         dense_hits = self.dense.search(query, top_k=cfg.dense_k)
         bm25_hits = self.bm25.search(query, top_k=cfg.bm25_k)
-        fused = rrf_fuse([dense_hits, bm25_hits], rrf_k=cfg.rrf_k, top_k=cfg.candidates_k)
+        fused = rrf_fuse(
+            [dense_hits, bm25_hits],
+            rrf_k=cfg.rrf_k,
+            top_k=cfg.candidates_k,
+            max_per_doc=2,
+        )
 
         if cfg.mode == "hybrid":
-            return fused[: cfg.top_k]
+            return _select_with_doc_cap(
+                fused,
+                top_k=cfg.top_k,
+                max_per_doc=cfg.max_per_doc,
+            )
         if cfg.mode == "hybrid_rerank":
-            return self.reranker.rerank(query, fused, top_k=cfg.top_k)
+            return self.reranker.rerank(
+                query,
+                fused,
+                top_k=cfg.top_k,
+                max_per_doc=cfg.max_per_doc,
+            )
+
         raise ValueError(f"Unsupported mode: {cfg.mode}")
 
     def run_mode(self, samples: list[EvalSample], cfg: ModeConfig) -> tuple[dict, list[dict]]:
