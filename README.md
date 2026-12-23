@@ -1,97 +1,95 @@
-# RAG-small: Benchmark truy xuất tài liệu FastAPI
+# RAG-small: FastAPI Documentation Retrieval Benchmark
 
-Dự án thử nghiệm một pipeline Retrieval-Augmented Generation (RAG) trên tài liệu FastAPI. Benchmark so sánh truy xuất dense, hybrid (dense + BM25) và hybrid có reranker; sau khi truy xuất, Ollama sinh câu trả lời dựa trên các đoạn được lấy ra.
+This project experiments with a Retrieval-Augmented Generation (RAG) pipeline over FastAPI documentation. The benchmark compares dense retrieval, hybrid retrieval (dense + BM25), and hybrid retrieval with reranking. After retrieval, Ollama generates an answer using the retrieved chunks.
 
 ## Pipeline
 
 ```text
-Câu hỏi
+Question
    ├── Naive: Dense retrieval ───────────────────────────┐
    └── Hybrid: Dense + BM25 → Reciprocal Rank Fusion ────┤
-                          → (tuỳ chọn) CrossEncoder ─────┤
+                          → (optional) CrossEncoder ─────┤
                                                          ↓
-                                             Top 5 đoạn → Ollama
+                                          Top 5 chunks → Ollama
 ```
 
-### Các thành phần hiện tại
+### Current Components
 
-| Thành phần | Cấu hình / cách hoạt động |
+| Component | Configuration / behavior |
 |---|---|
-| Chunking | Đọc các tài liệu trong manifest; kích thước 800 ký tự, overlap 120 ký tự. |
-| Dense retriever | Embedding `nomic-embed-text` qua Ollama; xếp hạng bằng tích vô hướng của vector đã chuẩn hoá. |
-| Sparse retriever | BM25 (`rank_bm25`), token hoá theo chữ/số ASCII và dấu gạch dưới. |
-| Fusion | Reciprocal Rank Fusion (RRF), `rrf_k=60`; lấy tối đa 30 kết quả từ mỗi retriever, hợp nhất tối đa 20 ứng viên. |
-| Giới hạn theo tài liệu | Tối đa 2 chunk/doc trong danh sách ứng viên RRF; kết quả cuối tối đa 1 chunk/doc. |
-| Reranker | `BAAI/bge-reranker-base`, chấm cặp câu hỏi và chuỗi `title + nội dung chunk`. Bản hiện tại kết hợp thứ hạng RRF 75% và thứ hạng CrossEncoder 25% bằng Reciprocal Rank Fusion. |
-| Generator | Model Ollama `qwen2.5-coder:7b`, sinh câu trả lời dựa trên tối đa 5 chunk được truy xuất. |
+| Chunking | Reads documents listed in the manifest; chunk size is 800 characters with a 120-character overlap. |
+| Dense retriever | Generates embeddings with `nomic-embed-text` via Ollama; ranks them using the dot product of normalized vectors. |
+| Sparse retriever | BM25 (`rank_bm25`), tokenized using ASCII letters, digits, and underscores. |
+| Fusion | Reciprocal Rank Fusion (RRF), `rrf_k=60`; retrieves up to 30 results from each retriever and merges up to 20 candidates. |
+| Per-document limit | Up to 2 chunks per document in the RRF candidate list; at most 1 chunk per document in the final results. |
+| Reranker | `BAAI/bge-reranker-base`, scoring the question against `title + chunk text`. The current version combines the RRF rank (75%) and CrossEncoder rank (25%) using weighted Reciprocal Rank Fusion. |
+| Generator | Ollama model `qwen2.5-coder:7b`, generating an answer from up to 5 retrieved chunks. |
 
-## Các cấu hình benchmark
+## Benchmark Modes
 
-| Chế độ | Thành phần truy xuất | Xếp hạng cuối |
+| Mode | Retrieval components | Final ranking |
 |---|---|---|
-| `naive` | Dense retrieval (`nomic-embed-text`) | Top 5 dense |
-| `hybrid` | Dense + BM25 | RRF, top 5, tối đa 1 chunk/doc |
-| `hybrid_rerank` | Dense + BM25 → RRF lấy 20 ứng viên | Kết hợp thứ hạng RRF và CrossEncoder, top 5, tối đa 1 chunk/doc |
+| `naive` | Dense retrieval (`nomic-embed-text`) | Top 5 dense results |
+| `hybrid` | Dense + BM25 | RRF, top 5, max 1 chunk per document |
+| `hybrid_rerank` | Dense + BM25 → RRF with 20 candidates | Combines RRF and CrossEncoder ranks, top 5, max 1 chunk per document |
 
-`hybrid_rerank` không chỉ dùng điểm CrossEncoder thuần: bản hiện tại giữ tín hiệu thứ hạng ban đầu để giảm việc tài liệu tốt bị đẩy xuống sâu khi reranker đánh giá khác với benchmark.
+`hybrid_rerank` does not use raw CrossEncoder scores alone. The current version preserves the initial ranking signal to reduce the chance of relevant documents being pushed down when the reranker disagrees with the benchmark's target ranking.
 
-## Kết quả benchmark
+## Benchmark Results
 
-Các số dưới đây là hai lần chạy được cung cấp trong quá trình phát triển. Run 1 là trước bước kết hợp thứ hạng RRF/CrossEncoder; Run 2 là sau thay đổi đó.
+The results below are from two runs provided during development. Run 1 was before combining the RRF and CrossEncoder ranks; Run 2 was after that change.
 
-| Chế độ | Recall@5 (Run 1) | MRR (Run 1) | Latency (Run 1) | Recall@5 (Run 2) | MRR (Run 2) | Latency (Run 2) |
+| Mode | Recall@5 (Run 1) | MRR (Run 1) | Latency (Run 1) | Recall@5 (Run 2) | MRR (Run 2) | Latency (Run 2) |
 |---|---:|---:|---:|---:|---:|---:|
 | `naive` | 1.0000 | 0.8889 | 22.37 s | 0.9545 | 0.8333 | 23.02 s |
 | `hybrid` | 1.0000 | 0.8889 | 21.91 s | 1.0000 | 0.8750 | 20.96 s |
 | `hybrid_rerank` | 0.8889 | 0.6667 | 22.38 s | 1.0000 | 0.8409 | 22.24 s |
 
-| Chế độ | Abstention rate (Run 1) | Abstention rate (Run 2) |
+| Mode | Abstention rate (Run 1) | Abstention rate (Run 2) |
 |---|---:|---:|
 | `naive` | 1.0000 | 1.0000 |
 | `hybrid` | 1.0000 | 1.0000 |
 | `hybrid_rerank` | 1.0000 | 1.0000 |
 
-### Cách đọc kết quả
+### Interpreting the Metrics
 
-- **Recall@5**: tỷ lệ câu hỏi có đáp án mà tài liệu `expected_doc_id` xuất hiện trong top 5. Các câu không có tài liệu đáp án (`expected_doc_id: null`) không được tính.
-- **MRR (Mean Reciprocal Rank)**: trung bình nghịch đảo thứ hạng của tài liệu đáp án; tài liệu ở hạng 1 đóng góp `1`, hạng 2 đóng góp `1/2`, v.v. Chỉ cần tài liệu đúng xuất hiện nhưng ở hạng thấp thì recall vẫn có thể giữ nguyên trong khi MRR giảm.
-- **Abstention rate**: tỷ lệ câu được đánh dấu không thể trả lời mà câu trả lời có chứa `NOT_FOUND`. Đây không phải độ chính xác của câu trả lời trên các câu hỏi có đáp án.
-- **Latency**: thời gian trung bình mỗi câu, gồm truy xuất và sinh câu trả lời; kết quả phụ thuộc máy, cache và thời gian phản hồi của Ollama.
+- **Recall@5**: the proportion of answerable questions for which the `expected_doc_id` appears in the top 5 results. Questions without an expected document (`expected_doc_id: null`) are excluded.
+- **MRR (Mean Reciprocal Rank)**: the mean reciprocal rank of the expected document. A document at rank 1 contributes `1`, at rank 2 contributes `1/2`, and so on. Recall can remain unchanged while MRR decreases if the correct document is found lower in the ranking.
+- **Abstention rate**: the proportion of questions marked unanswerable whose answers contain `NOT_FOUND`. This is not a measure of answer accuracy for answerable questions.
+- **Latency**: average time per question, including retrieval and answer generation. It varies with the machine, cache state, and Ollama response time.
 
-Run 2 cho thấy hybrid đạt MRR cao nhất (`0.8750`). Thay đổi reranker cải thiện `hybrid_rerank` từ `0.6667` lên `0.8409` MRR và từ `0.8889` lên `1.0000` Recall@5 trong các lần chạy được báo cáo, nhưng vẫn chưa vượt hybrid về MRR.
+In Run 2, hybrid has the highest MRR (`0.8750`). The reranker change improved `hybrid_rerank` from `0.6667` to `0.8409` MRR and from `0.8889` to `1.0000` Recall@5 across the reported runs, but it still did not outperform hybrid on MRR.
 
-**Lưu ý so sánh:** đây là các lần chạy benchmark, chưa phải ablation có kiểm soát tuyệt đối. Điểm `naive` và `hybrid` cũng thay đổi giữa hai lần chạy, vì vậy không nên quy toàn bộ khác biệt cho thay đổi reranker. Để kết luận chắc chắn, cần cố định manifest, evaluation set, cấu hình, model và cache; sau đó chạy từng biến thể trên cùng dữ liệu và so sánh theo từng câu hỏi. Các chỉ số này đánh giá truy xuất và từ chối câu hỏi không trả lời được, không đánh giá đầy đủ tính đúng đắn/ngữ nghĩa của câu trả lời sinh ra.
+**Comparison caveat:** these are benchmark runs, not a fully controlled ablation. The `naive` and `hybrid` scores also changed between runs, so the differences cannot be attributed solely to the reranker change. For a reliable comparison, keep the manifest, evaluation set, configuration, models, and cache fixed, then run each variant on the same data and compare results per question. These metrics evaluate retrieval and abstention on unanswerable questions; they do not fully assess the correctness or semantic quality of generated answers.
 
-## Chạy benchmark
+## Running the Benchmark
 
-### Yêu cầu
+### Requirements
 
-- Python và các thư viện Python mà project sử dụng.
-- Ollama đang chạy tại URL được khai báo trong `config/benchmark.yaml`.
-- Các model Ollama đã tải: `nomic-embed-text` và `qwen2.5-coder:7b`.
-- `BAAI/bge-reranker-base` được tải từ Hugging Face khi chạy chế độ rerank lần đầu.
+- Python and the Python libraries used by the project.
+- Ollama running at the URL configured in `config/benchmark.yaml`.
+- The Ollama models `nomic-embed-text` and `qwen2.5-coder:7b` pulled locally.
+- `BAAI/bge-reranker-base`, downloaded from Hugging Face when the reranking mode is run for the first time.
 
-Từ thư mục gốc repository:
+From the repository root:
 
 ```powershell
 python -m scripts.run_benchmark
 ```
 
-Chạy một hoặc một số chế độ:
+Run one or more modes:
 
 ```powershell
 python -m scripts.run_benchmark --modes hybrid_rerank
 python -m scripts.run_benchmark --modes naive hybrid
 ```
 
-Các tham số như manifest, evaluation set, chunking, model, số ứng viên và `top_k` được cấu hình trong [`config/benchmark.yaml`](config/benchmark.yaml). Bộ câu hỏi đánh giá hiện nằm trong [`data/eval.json`](data/eval.json).
+Configure the manifest, evaluation set, chunking, models, candidate count, and `top_k` in [`config/benchmark.yaml`](config/benchmark.yaml). The evaluation questions are in [`data/eval.json`](data/eval.json).
 
-### Đầu ra
+### Outputs
 
-Benchmark ghi kết quả vào thư mục `artifacts/`:
+The benchmark writes results to `artifacts/`:
 
-- `report.json`: metric tổng hợp cho các chế độ đã chạy.
-- `answers_<mode>.json`: câu trả lời, tài liệu được truy xuất và thông tin từng câu hỏi.
-- `embeddings.npy`: cache embedding của corpus, được tạo nếu chưa tồn tại.
-
-```
+- `report.json`: aggregate metrics for the modes that were run.
+- `answers_<mode>.json`: answers, retrieved documents, and per-question details.
+- `embeddings.npy`: cached corpus embeddings, created if the file does not already exist.
